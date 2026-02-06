@@ -132,70 +132,21 @@ mysql> select * from nilai_tka2026;
 | 25 | 24013 | risky | tp      | XII   |     80 |         82 |        81 |        83 |        84 |
 +----+-------+-------+---------+-------+--------+------------+-----------+-----------+-----------+
 25 rows in set (0.00 sec)
-
-mysql> select matematika from nilai_tka2026 order by matematika asc;
-+------------+
-| matematika |
-+------------+
-|         50 |
-|         70 |
-|         70 |
-|         72 |
-|         73 |
-|         75 |
-|         76 |
-|         77 |
-|         78 |
-|         78 |
-|         79 |
-|         79 |
-|         80 |
-|         81 |
-|         82 |
-|         82 |
-|         85 |
-|         85 |
-|         85 |
-|         86 |
-|         87 |
-|         88 |
-|         90 |
-|         92 |
-|         93 |
-+------------+
-25 rows in set (0.00 sec)
-
-mysql> select nama, jurusan, kelas, b_inggris from nilai_tka2026 order by b_inggris desc;
-+-------+---------+-------+-----------+
-| nama  | jurusan | kelas | b_inggris |
-+-------+---------+-------+-----------+
-| vina  | rpl     | XII   |        92 |
-| kiki  | rpl     | XII   |        91 |
-| dewi  | dkv     | XII   |        88 |
-| umar  | dkv     | XII   |        88 |
-| hadi  | dkv     | XII   |        87 |
-| indah | toi     | XII   |        86 |
-| joko  | sija    | XII   |        85 |
-| raka  | tp      | XII   |        85 |
-| lina  | tkj     | XII   |        83 |
-| gina  | tp      | XII   |        81 |
-| risky | tp      | XII   |        81 |
-| andi  | rpl     | XII   |        80 |
-| putri | dpib    | XII   |        80 |
-| mira  | sija    | XII   |        78 |
-| toni  | toi     | XII   |        78 |
-| wawan | tkj     | XII   |        76 |
-| citra | tkr     | XII   |        75 |
-| fajar | dpib    | XII   |        74 |
-| Budi  | tkj     | XII   |        72 |
-| sinta | tflm    | XII   |        72 |
-| nia   | tflm    | XII   |        70 |
-| eko   | tkp     | XII   |        68 |
-| zaky  | tkr     | XII   |        68 |
-| oki   | tkp     | XII   |        67 |
-| yuni  | sija    | XII   |        50 |
-+-------+---------+-------+-----------+
-25 rows in set (0.00 sec)
+mysql> select min(matematika) as matematika_terkecil from nilai_tka2026;
++---------------------+
+| matematika_terkecil |
++---------------------+
+|                  50 |
++---------------------+
+1 row in set (0.00 sec)
+mysql> select nama, jurusan, kelas, b_inggris from nilai_tka2026
+    -> where b_inggris = (select max(b_inggris) from nilai_tka2026);
++------+---------+-------+-----------+
+| nama | jurusan | kelas | b_inggris |
++------+---------+-------+-----------+
+| vina | rpl     | XIII  |        92 |
++------+---------+-------+-----------+
+1 row in set (0.01 sec)
 
 mysql> select count(*) as pilihan_1 from nilai_tka2026;
 +-----------+
@@ -463,4 +414,5 @@ mysql> select nama, jurusan, kelas, (b_indo + matematika + b_inggris + pilihan_1
 | risky | tp      | XIII  |         410 |
 +-------+---------+-------+-------------+
 25 rows in set (0.00 sec)
+
 
